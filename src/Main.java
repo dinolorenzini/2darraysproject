@@ -4,6 +4,7 @@ public class Main {
     //Row: Price per year | Column: RAM capacities
     public static int[] years = {2020, 2021, 2022, 2023, 2024, 2025, 2026}; // x
     public static String[] capacities = {"2GB", "4GB", "8GB", "16GB", "32GB", "64GB", "128GB", "256GB"}; // y
+    public static int[] capacityGb = {2, 4, 8, 16, 32, 64, 128, 256};
     public static int[][] ramPrices = {
             //2020  2021  2022  2023  2024  2025  2026
             {  12,   12,   10,    9,    8,    8,   15 },  // 2GB
@@ -17,7 +18,7 @@ public class Main {
     };
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        System.out.println("RAM Prices - Data Analysis\n\"help\" for help.");
+        System.out.println("RAM Prices - Data Analysis\n\"help\" for command list.");
         while (ramPrices[1][2] != 3) {
             System.out.print("> ");
             cmd(in.nextLine());
@@ -30,10 +31,12 @@ public class Main {
      */
     public static void cmd(String cmd) {
         String helpString = "RAM Prices commands\n" +
-                "help - View all RAM Prices commands\n" +
-                "table - Visualizes all data on a chart-style format.\n" +
-                "aiboom - The years that the prices of RAM increased the most.\n" +
-                "value - Price per gigabyte for RAM, per year.\n";
+                "help - Prints all commands you can use in this app\n" +
+                "credits - Shows credits for this application (added for fun)\n" +
+                "table - Prints out all RAM price data the application has\n" +
+                "aiboom - Prints out the years that each RAM price increased the most, and when\n" +
+                "value - Prints out the price per gigabyte for RAM, per year\n";
+        
 
         switch (cmd) {
             case "table":
@@ -48,6 +51,13 @@ public class Main {
             case "value":
                 value();
                 break;
+            case "credits":
+                System.out.println("Developed & Designed by Dino Lorenzini");
+                break;
+            default:
+                System.out.println("Sorry, I don't understand that command. Use the help command to see all available commands.");
+                break;
+                
 
         }
     }
@@ -67,7 +77,8 @@ public class Main {
                 pipe = max + 3;
             }
         }
-        System.out.print(ramPrices); // print out car model
+        
+        System.out.print(ramPrices); // print out ram prices
         // now need to print out the amount of spaces to the pipe (pipe - carModel.length)
         for (int i = 0; i < (pipe - ramPrices.length()); i++) {
             System.out.print(" ");
@@ -77,13 +88,13 @@ public class Main {
     }
     /**
      * Shows data in a table-based format
+     * The `table` command
      */
     public static void showData() {
         int colLen = 8;
+        System.out.println("RAM     | 2020    | 2021   | 2022   | 2023   | 2024   | 2025   | 2026   |");
+        // show x axis
         for (int r = 0; r < ramPrices.length; r++) {
-            for (int i = 0; i < years.length; i++) {
-                
-            }
             modelChartHelper(capacities[r]);
             for (int c = 0; c < ramPrices[r].length; c++) {
                 // Print cell, then add spaces to seperate
@@ -101,6 +112,7 @@ public class Main {
 
     /**
      * Shows the biggest changes in RAM Prices, and which year.
+     * The aiboom command
      */
     public static void aiboom() {
         int change = 0;
@@ -121,13 +133,25 @@ public class Main {
         }
     }
 
+    /**
+     * Show Price per gigabyte for each year
+     * Command: value
+    */
     public static void value() {
-        // This could be made better if the cars[r] call accounted for length so the pipe was at the same char pos.
-        // as the rest, with the years
+        int colLen = 8;
+        System.out.println("Price/GB| 2020    | 2021   | 2022   | 2023   | 2024   | 2025   | 2026   |");
+        // show x axis
         for (int r = 0; r < ramPrices.length; r++) {
             modelChartHelper(capacities[r]);
             for (int c = 0; c < ramPrices[r].length; c++) {
-                System.out.print("$" + ramPrices[r][c] + " | ");
+                // Print cell, then add spaces to seperate
+                String cell = " $" + (ramPrices[r][c] / capacityGb[r]) + "/gb";
+                int cellLen = cell.length();
+                System.out.print(cell);
+                for (int i = 0; i < colLen - cellLen; i++) {
+                    System.out.print(" ");
+                }
+                System.out.print("|");
             }
             System.out.println();
         }
