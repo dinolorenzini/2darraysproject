@@ -1,187 +1,138 @@
+import java.util.Scanner;
+
 public class Main {
+    //Row: Price per year | Column: RAM capacities
+    public static int[] years = {2020, 2021, 2022, 2023, 2024, 2025, 2026}; // x
+    public static String[] capacities = {"2GB", "4GB", "8GB", "16GB", "32GB", "64GB", "128GB", "256GB"}; // y
+    public static int[][] ramPrices = {
+            //2020  2021  2022  2023  2024  2025  2026
+            {  12,   12,   10,    9,    8,    8,   15 },  // 2GB
+            {  20,   22,   18,   14,   12,   12,   40 },  // 4GB
+            {  32,   38,   28,   22,   20,   20,   70 },  // 8GB
+            {  60,   70,   55,   60,   55,   55,  220 },  // 16GB
+            { 100,  135,  100,  120,   95,  100,  450 },  // 32GB
+            { 210,  260,  165,  280,  200,  190,  950 },  // 64GB
+            { 450,  550,  380,  500,  380,  330, 3400 },  // 128GB
+            {1200, 1300, 1000, 1000,  850,  800, 7000 }   // 256GB
+    };
     public static void main(String[] args) {
-        // example 2d arrays provided free of charge by google gemini
-        int[][] intArray = {
-                {1, 2, 3},
-                {4, 5, 6},
-                {7, 8, 9}
-        };
-        double[][] doubleArray = {
-                {1.3, 2.4, 3.0},
-                {4.7, 5.1, 6.8},
-                {7.2, 8.9, 9.5}
-        };
-        String[][] stringArray = {
-                {"Apple", "Banana", "Cherry"},
-                {"Dog", "Elephant", "Fox"},
-                {"Red", "Green", "Blue"}
-        };
-
-        System.out.println(one(intArray, 2));
-        System.out.println(two(intArray, 2));
-        System.out.println(three(doubleArray));
-        System.out.println(four(stringArray));
-        five(intArray); // no return
-        six(stringArray);
-        seven(stringArray, "#");
-        System.out.println(isValidIndex(intArray, 2, 1));
-        System.out.println(nine(intArray));
-        ten(intArray);
-        System.out.println(eleven(stringArray));
-        System.out.println(twelve(intArray));
+        Scanner in = new Scanner(System.in);
+        System.out.println("RAM Prices - Data Analysis\n\"help\" for help.");
+        while (ramPrices[1][2] != 3) {
+            System.out.print("> ");
+            cmd(in.nextLine());
+        }
     }
+
     /**
-     * 1) Write a method that takes a 2D array of integers and an integer as parameters. The method
-     * should return the sum of the specified row number.
+     * A helper for inputted commands.
+     * @param cmd The inputted command
      */
-    public static int one(int[][] arr, int row) {
-        int sum = 0;
-        for (int i = 0; i < row; i++) {
-            for (int j = 0; j < row; j++) {
-                sum += arr[i][j];
+    public static void cmd(String cmd) {
+        String helpString = "RAM Prices commands\n" +
+                "help - View all RAM Prices commands\n" +
+                "table - Visualizes all data on a chart-style format.\n" +
+                "aiboom - The years that the prices of RAM increased the most.\n" +
+                "value - Price per gigabyte for RAM, per year.\n";
+
+        switch (cmd) {
+            case "table":
+                showData();
+                break;
+            case "help":
+                System.out.println(helpString);
+                break;
+            case "aiboom":
+                aiboom();
+                break;
+            case "value":
+                value();
+                break;
+
+        }
+    }
+
+    /**
+     * Helper command for charts
+     * A helper command, so not counted towards total method count.
+     */
+    public static void modelChartHelper(String ramPrices) {
+        // init vars
+        int max = 0;
+        int pipe = max + 3;
+        // find maximum string for our pipe
+        for (String ram : capacities) {
+            if (max < ram.length()) {
+                max = ram.length();
+                pipe = max + 3;
             }
         }
-        return sum;
-    }
-    /**
-     * 2) Write a method that takes a 2D array of integers and an integer as parameters. The method
-     * should return how many odd numbers are contained in the specified column number.
-     */
-    public static int two(int[][] arr, int x) {
-        int odds = 0;
-        for (int[] ints : arr) {
-            if (ints[x] % 2 == 1)
-                odds++;
-
+        System.out.print(ramPrices); // print out car model
+        // now need to print out the amount of spaces to the pipe (pipe - carModel.length)
+        for (int i = 0; i < (pipe - ramPrices.length()); i++) {
+            System.out.print(" ");
         }
-        return odds;
-    }
+        System.out.print("| ");
 
-    /**
-     * 3) Write a method that calculates the number of elements in a 2D array of doubles. You can assume
-     * that all of the rows have the same number of elements. The method should return an integer.
-     */
-    public static int three(double[][] arr) {
-        return arr.length * arr[0].length;
     }
-
     /**
-     * 4) Write a method that checks to see if a 2D array of Strings is square, meaning that it has the
-     * same number of columns as it does rows. The method should return true if it is square.
+     * Shows data in a table-based format
      */
-    public static boolean four(String[][] arr) {
-        int square = arr.length * arr[0].length;
-        int real = 0;
-        for (String[] rows : arr) {
-            for (String str : rows) {
-                real++;
+    public static void showData() {
+        int colLen = 8;
+        for (int r = 0; r < ramPrices.length; r++) {
+            for (int i = 0; i < years.length; i++) {
+                
             }
-        }
-        return square == real;
-    }
-
-    /**
-     * 5) Create a method that takes a 2D array of integers as an argument and makes each element a random
-     * integer containing the numbers 1 through 10, inclusive. The method should not return anything.
-     */
-    public static void five(int[][] arr) {
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[0].length; j++) {
-                arr[i][j] = (int)((Math.random() * 10) + 1) ;
+            modelChartHelper(capacities[r]);
+            for (int c = 0; c < ramPrices[r].length; c++) {
+                // Print cell, then add spaces to seperate
+                String cell = " $" + ramPrices[r][c];
+                int cellLen = cell.length();
+                System.out.print(cell);
+                for (int i = 0; i < colLen - cellLen; i++) {
+                    System.out.print(" ");
+                }
+                System.out.print("|");
             }
+            System.out.println();
         }
     }
 
     /**
-     * 6) Create a method that takes a 2D array of Strings as an argument and makes every element in the third
-     * column the word “frogurt”. The method should not return anything.
+     * Shows the biggest changes in RAM Prices, and which year.
      */
-    public static void six(String[][] arr) {
-        for (int i = 0; i < arr.length; i++) {
-            // i = rows, so lets just edit columns directly
-            arr[i][2] = "frogurt";
-        }
-    }
-
-    /**
-     * 7) Create a method that gives every other column in a 2D array of Strings the value “#”. The array and
-     * the symbol should be passed in as arguments into the method (The symbol doesn’t necessarily have to
-     * be the “#” it can be any String. Assume the columns are of even length. The method should not return
-     * anything.
-     */
-    public static void seven(String[][] arr, String symbol) {
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[0].length; j += 2) {
-                arr[i][j] = symbol;
-            }
-        }
-    }
-
-    /**
-     * 8) Create a method called isValidIndex that takes a 2D array of integers, a row, and a column. It
-     * should return true if the row and column exist in the array, otherwise it should return false.
-     */
-    public static boolean isValidIndex(int[][] arr, int row, int column) {
-        if (row >= arr.length && column >= arr[0].length) {
-            return false;
-        } else {
-            return true;
-        }
-    }
-
-    /**
-     * 9) Write a method that takes a 2D array of integers as an argument and returns the sum of the
-     * values in the 4 “corners” of the array.
-     */
-    public static int nine(int[][] arr) {
-        int cornerSum = 0;
-        cornerSum += arr[0][0];
-        cornerSum += arr[arr.length - 1][arr[0].length - 1];
-        cornerSum += arr[arr.length - 1][0];
-        cornerSum += arr[0][arr[0].length - 1];
-        return cornerSum;
-    }
-
-    /**
-     * 10) Write a method that prints out the middle row of a 2D array of integers. Separate each element
-     * with a space. (Assume the array will have an odd number of rows)
-     */
-    public static void ten(int[][] arr) {
-        int middleRow = arr.length / 2;
-        for (int j = 0; j < arr[0].length; j++) {
-            System.out.print(arr[middleRow][j] + " ");
-        }
-    }
-
-    /**
-     * 11) Write a method that returns true, only if every element in a 2D array of Strings has the word “banana”.
-     */
-    public static boolean eleven(String[][] arr) {
-        boolean banana = true;
-        for (String[] rows : arr) {
-            for (String col : rows) {
-                if (col.contains("banana")) {
-                    banana = false;
+    public static void aiboom() {
+        int change = 0;
+        int col = 0;
+        for (int r = 0; r < ramPrices.length; r++) {
+            modelChartHelper(capacities[r]); // Prints our capacities
+            for (int c = 1; c < ramPrices[r].length; c++) {
+                int diff = ramPrices[r][c] - ramPrices[r][c - 1];
+                // We need to show the largest change
+                if (diff > change) {
+                    change = diff;
+                    col = c;
                 }
             }
+            System.out.println("Increased $" + change + " in " + years[col]);
+            change = 0;
+            col = 0;
         }
-        return banana;
     }
 
-    /**
-     * 12) Write a method that takes a 2D array of integers which adds up the entries in the bottom*left
-     * to top*right diagonal. The method should return the sum of these values. (For this method,
-     * assume the array is square.)
-     */
-    public static int twelve(int[][] arr) {
-        int sum = 0;
-        for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr[i].length; j++) {
-                if (i + j == arr.length - 1) {
-                    sum += arr[i][j];
-                }
+    public static void value() {
+        // This could be made better if the cars[r] call accounted for length so the pipe was at the same char pos.
+        // as the rest, with the years
+        for (int r = 0; r < ramPrices.length; r++) {
+            modelChartHelper(capacities[r]);
+            for (int c = 0; c < ramPrices[r].length; c++) {
+                System.out.print("$" + ramPrices[r][c] + " | ");
             }
+            System.out.println();
         }
-        return sum;
     }
+
+
+
 }
